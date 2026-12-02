@@ -16,6 +16,5 @@ defineProps({
 <style scoped>
 .guitar_img {
     height: 15rem;
-    float: left;
 }
 </style>

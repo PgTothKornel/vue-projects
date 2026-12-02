@@ -17,4 +17,8 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.guitars {
+     display: flex;
+     flex-direction: column;
+}
 </style>
