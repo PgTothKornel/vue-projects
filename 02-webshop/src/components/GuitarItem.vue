@@ -2,6 +2,7 @@
 import GuitarImage from "./GuitarImage.vue"
 import GuitarDescription from "./GuitarDescription.vue"
 import GuitarTitle from "./GuitarTitle.vue"
+import CartButton from "./CartButton.vue";
 
 defineProps({
     guitar: {
@@ -25,6 +26,9 @@ defineProps({
     <p v-if="guitar.rating == 5">★★★★★ (5)</p>
 
     <p :style="{ 'color': (guitar.stock > 2 ? 'green' : guitar.stock > 0 ? 'orange' : 'red') }"><span v-if="guitar.stock <= 2 && guitar.stock > 0">Last chance! </span>In stock!</p>
+
+    <CartButton v-if="guitar.stock > 0" :guitar="guitar"/>
+    
     </div>
 </template>
 
@@ -36,4 +40,5 @@ defineProps({
   box-shadow: 10px 10px 10px 10px gray;
   margin-bottom: 2rem;
 }
+
 </style>
