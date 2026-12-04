@@ -1,6 +1,6 @@
 <script setup>
-import { ref } from 'vue';
-defineProps({
+import { ref, watch } from 'vue';
+const props = defineProps({
     guitar: {
         type: Object,
         required: true,
@@ -20,6 +20,14 @@ function handleIncreaseCount() {
 function handleCartButtonClick(){
 
 }
+
+watch(darab, () => {
+    const minCount = 0;
+    const maxCount = props.guitar.stock;
+
+    if (darab.value < minCount) { darab.value = 0; }
+    else if (darab.value > maxCount) { darab.value = props.guitar.stock; }
+})
 </script>
 
 <template>
